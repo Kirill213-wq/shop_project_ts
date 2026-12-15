@@ -1,0 +1,163 @@
+// use prisma-8
+
+enum Role {
+  @@type("pg/text@1")
+  USER  = "USER"
+  ADMIN = "ADMIN"
+}
+
+enum OrderStatus {
+  @@type("pg/text@1")
+  NEW       = "NEW"
+  CONFIRMED = "CONFIRMED"
+  SHIPPED   = "SHIPPED"
+  DELIVERED = "DELIVERED"
+  CANCELLED = "CANCELLED"
+}
+
+enum DeliveryMethod {
+  @@type("pg/text@1")
+  COURIER     = "COURIER"
+  NOVA_POSHTA = "NOVA_POSHTA"
+  PICKUP      = "PICKUP"
+}
+
+model User {
+  id           Int                @id @default(autoincrement())
+  email        String             @unique
+  passwordHash String
+  firstName    String
+  lastName     String
+  phone        String?
+  role         Role               @default(USER)
+  createdAt    temporal.CreatedAt
+  updatedAt    temporal.UpdatedAt
+  addresses    Address[]
+  orders       Order[]
+  cartItems    CartItem[]
+  reviews      Review[]
+  sessions     RefreshSession[]
+}
+
+model RefreshSession {
+  id        Int                @id @default(autoincrement())
+  userId    Int
+  tokenHash String             @unique
+  expiresAt DateTime
+  createdAt temporal.CreatedAt
+  user      User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Address {
+  id        Int     @id @default(autoincrement())
+  userId    Int
+  city      String
+  street    String
+  house     String
+  apartment String?
+  isDefault Boolean @default(false)
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Category {
+  id        Int       @id @default(autoincrement())
+  name      String    @unique
+  slug      String    @unique
+  sortOrder Int       @default(0)
+  products  Product[]
+}
+
+model Product {
+  id          Int                @id @default(autoincrement())
+  name        String
+  slug        String             @unique
+  description String
+  price       Int // у копійках
+  discount    Int                @default(0) // у відсотках
+  stock       Int                @default(0)
+  imageUrl    String?
+  isActive    Boolean            @default(true)
+  categoryId  Int
+  createdAt   temporal.CreatedAt
+  updatedAt   temporal.UpdatedAt
+  category    Category           @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  cartItems   CartItem[]
+  orderItems  OrderItem[]
+  reviews     Review[]
+
+  @@index([categoryId])
+}
+
+model CartItem {
+  id        Int     @id @default(autoincrement())
+  userId    Int
+  productId Int
+  quantity  Int     @default(1)
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+}
+
+model Order {
+  id             Int                @id @default(autoincrement())
+  userId         Int
+  status         OrderStatus        @default(NEW)
+  deliveryMethod DeliveryMethod
+  // знімок даних: не зміниться, якщо юзер змінить адресу
+  recipientName  String
+  recipientPhone String
+  city           String
+  addressLine    String?
+  totalPrice     Int // у копійках
+  createdAt      temporal.CreatedAt
+  updatedAt      temporal.UpdatedAt
+  user           User               @relation(fields: [userId], references: [id], onDelete: Restrict)
+  items          OrderItem[]
+
+  @@index([userId])
+}
+
+model OrderItem {
+  id          Int      @id @default(autoincrement())
+  orderId     Int
+  productId   Int?
+  
+  productName String
+  unitPrice   Int
+  quantity    Int
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product     Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  @@index([orderId])
+}
+
+model Review {
+  id        Int                @id @default(autoincrement())
+  userId    Int
+  productId Int
+  rating    Int
+  text      String?
+  createdAt temporal.CreatedAt
+  user      User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   Product            @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+  @@check(expression: sql`rating BETWEEN 1 AND 5`, name: "review_rating_range")
+}
+
+model PendingRegistration {
+  id           Int          @id @default(autoincrement())
+  email        String       @unique
+  name         String?
+  passwordHash String
+  phone        String?
+  expiresAt    DateTime
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @default(now())
+  lastSentAt   DateTime?
+}
