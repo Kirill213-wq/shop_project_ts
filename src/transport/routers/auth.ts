@@ -21,7 +21,7 @@ export function createAuthRouter({
         }
     });
 
-    router.post("verify-email", async (req, res, next) => {
+    router.post("/verify-email", async (req, res, next) => {
         try {
             const token = String(req.body?.token ?? req.query?.token ?? "");
             await authService.verifyEmail(token);
@@ -54,7 +54,9 @@ export function createAuthRouter({
         try {
             const refreshToken = String(req.cookies?.refreshToken ?? req.body?.refreshToken ?? "");
             const result = await authService.refresh(refreshToken);
-            res.status(200).json(result);
+            res.cookie("refreshToken", result, {httpOnly: true, maxAge: 30 * 60 * 1000}, ).status(200);
+
+            return res.status(200).json(result)
         } catch (error) {
             next(error);
         }
@@ -70,7 +72,7 @@ export function createAuthRouter({
         }
     });
 
-    router.post("/me", async (req, res, next) => {
+    router.get("/me", async (req, res, next) => {
         try {
             const userId = Number(res.locals["userId"]);
             const user = await authService.me(userId);

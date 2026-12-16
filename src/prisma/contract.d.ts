@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'1b2bfbdd7a284dc72d226c47968360fb7e0c70f26a390ffcf3d4432e3c62aa6f'>;
+  StorageHashBase<'3b9c8387b114cea4b7a62e1919280c13b4b0d308873179b3400e8ea948bd297c'>;
 export type ExecutionHash =
   ExecutionHashBase<'ac36deadf04c9cf2bf2ec9d66db9f8251e7badd6136f213c5682902ed92590e5'>;
 export type ProfileHash =
@@ -397,9 +397,10 @@ export namespace Models {
     createdAt: FieldOutputTypes['public']['PendingRegistration']['createdAt'];
     email: FieldOutputTypes['public']['PendingRegistration']['email'];
     expiresAt: FieldOutputTypes['public']['PendingRegistration']['expiresAt'];
+    firstName: FieldOutputTypes['public']['PendingRegistration']['firstName'];
     id: FieldOutputTypes['public']['PendingRegistration']['id'];
+    lastName: FieldOutputTypes['public']['PendingRegistration']['lastName'];
     lastSentAt: FieldOutputTypes['public']['PendingRegistration']['lastSentAt'];
-    name: FieldOutputTypes['public']['PendingRegistration']['name'];
     passwordHash: FieldOutputTypes['public']['PendingRegistration']['passwordHash'];
     phone: FieldOutputTypes['public']['PendingRegistration']['phone'];
     updatedAt: FieldOutputTypes['public']['PendingRegistration']['updatedAt'];
@@ -908,9 +909,25 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly precision: 3 };
                   readonly many: false;
                 };
+                readonly firstName: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
                 readonly id: {
                   readonly dataType: 'pg/int4';
                   readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'autoincrement()';
+                  };
+                  readonly many: false;
+                };
+                readonly lastName: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
                   readonly nullable: false;
                   readonly many: false;
                 };
@@ -919,12 +936,6 @@ type ContractBase = Omit<
                   readonly codecId: 'pg/timestamptz-date@1';
                   readonly nullable: true;
                   readonly typeParams: { readonly precision: 3 };
-                  readonly many: false;
-                };
-                readonly name: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: true;
                   readonly many: false;
                 };
                 readonly passwordHash: {
@@ -943,10 +954,12 @@ type ContractBase = Omit<
                   readonly dataType: 'pg/timestamptz';
                   readonly codecId: 'pg/timestamptz-date@1';
                   readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
                   readonly typeParams: { readonly precision: 3 };
                   readonly many: false;
                 };
               };
+              primaryKey: { readonly columns: readonly ['id'] };
               uniques: readonly [{ readonly columns: readonly ['email'] }];
               indexes: readonly [];
               foreignKeys: readonly [];
@@ -1673,9 +1686,17 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly precision: 3 };
                 };
               };
+              readonly firstName: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
               readonly id: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly lastName: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
               readonly lastSentAt: {
                 readonly nullable: true;
@@ -1684,10 +1705,6 @@ type ContractBase = Omit<
                   readonly codecId: 'pg/timestamptz-date@1';
                   readonly typeParams: { readonly precision: 3 };
                 };
-              };
-              readonly name: {
-                readonly nullable: true;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
               readonly passwordHash: {
                 readonly nullable: false;
@@ -1714,9 +1731,10 @@ type ContractBase = Omit<
                 readonly createdAt: { readonly column: 'createdAt' };
                 readonly email: { readonly column: 'email' };
                 readonly expiresAt: { readonly column: 'expiresAt' };
+                readonly firstName: { readonly column: 'firstName' };
                 readonly id: { readonly column: 'id' };
+                readonly lastName: { readonly column: 'lastName' };
                 readonly lastSentAt: { readonly column: 'lastSentAt' };
-                readonly name: { readonly column: 'name' };
                 readonly passwordHash: { readonly column: 'passwordHash' };
                 readonly phone: { readonly column: 'phone' };
                 readonly updatedAt: { readonly column: 'updatedAt' };

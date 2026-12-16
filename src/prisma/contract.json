@@ -659,10 +659,24 @@
                   }
                 }
               },
+              "firstName": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "id": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "lastName": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
@@ -674,13 +688,6 @@
                   "typeParams": {
                     "precision": 3
                   }
-                }
-              },
-              "name": {
-                "nullable": true,
-                "type": {
-                  "codecId": "pg/text@1",
-                  "kind": "scalar"
                 }
               },
               "passwordHash": {
@@ -720,14 +727,17 @@
                 "expiresAt": {
                   "column": "expiresAt"
                 },
+                "firstName": {
+                  "column": "firstName"
+                },
                 "id": {
                   "column": "id"
                 },
+                "lastName": {
+                  "column": "lastName"
+                },
                 "lastSentAt": {
                   "column": "lastSentAt"
-                },
-                "name": {
-                  "column": "name"
                 },
                 "passwordHash": {
                   "column": "passwordHash"
@@ -1838,9 +1848,23 @@
                     "precision": 3
                   }
                 },
+                "firstName": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
                 "id": {
                   "codecId": "pg/int4@1",
                   "dataType": "pg/int4",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "lastName": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
                   "nullable": false
                 },
                 "lastSentAt": {
@@ -1850,11 +1874,6 @@
                   "typeParams": {
                     "precision": 3
                   }
-                },
-                "name": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
-                  "nullable": true
                 },
                 "passwordHash": {
                   "codecId": "pg/text@1",
@@ -1869,6 +1888,10 @@
                 "updatedAt": {
                   "codecId": "pg/timestamptz-date@1",
                   "dataType": "pg/timestamptz",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
                   "nullable": false,
                   "typeParams": {
                     "precision": 3
@@ -1877,6 +1900,11 @@
               },
               "foreignKeys": [],
               "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ]
+              },
               "uniques": [
                 {
                   "columns": [
@@ -2342,7 +2370,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "1b2bfbdd7a284dc72d226c47968360fb7e0c70f26a390ffcf3d4432e3c62aa6f"
+    "storageHash": "3b9c8387b114cea4b7a62e1919280c13b4b0d308873179b3400e8ea948bd297c"
   },
   "execution": {
     "executionHash": "ac36deadf04c9cf2bf2ec9d66db9f8251e7badd6136f213c5682902ed92590e5",

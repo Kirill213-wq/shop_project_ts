@@ -1,13 +1,16 @@
 import crypto from "node:crypto";
 import argon2 from "argon2";
+import { config } from "../config";
+
+const secret = Buffer.from(config.passwordPepper);
 
 export function hashPassword(password: string): Promise<string> {
-  return argon2.hash(password, {type: argon2.argon2id});
+  return argon2.hash(password, { type: argon2.argon2id, secret });
 }
 
 export async function verifyPassword(password: string, storedHash: string): Promise<boolean> {
     try {
-        return argon2.verify(storedHash, password);
+        return await argon2.verify(storedHash, password, { secret });
     } catch {
         return false;
     }
