@@ -1,18 +1,16 @@
 export interface PendingRegistration {
     id: number;
     email: string;
+    passwordHash: string;
+    expiresAt: Date;
+    lastSentAt: Date | null;
     createdAt: Date;
     updatedAt: Date;
-    firstName: string;
-    lastName: string;
-    phone?: string | null;
 }
 
 export interface NewPendingRegistration {
     passwordHash: string;
     email: string;
-    firstName: string;
-    lastName: string;
-    phone?: string | null;
+    expiresAt: Date;
     lastSentAt?: Date;
 }

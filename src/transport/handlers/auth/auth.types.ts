@@ -6,6 +6,6 @@ export interface RequestAuthHandler {
     logout: RequestHandler,
     verifyEmail: RequestHandler,
     refresh: RequestHandler,
-    resendVerefication: RequestHandler,
+    resendVerification: RequestHandler,
     me: RequestHandler
 }

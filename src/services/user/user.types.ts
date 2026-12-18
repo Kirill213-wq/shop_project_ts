@@ -1,6 +1,8 @@
 import type { RefreshSessionRepositoryContract } from "../../domain/refresh-session/repository";
 import type { PublicUser } from "../../domain/user/entity";
 import type { UserRepositoryContract } from "../../domain/user/repository";
+import type { PendingRegistrationRepository } from "../../domain/pending-registration/repository";
+import type { EmailService } from "../email/email.types";
 
 export interface UserTokens {
 	accessToken: string;
@@ -8,17 +10,16 @@ export interface UserTokens {
 }
 
 export interface TokenServiceContract {
-    hashRefreshToken(refreshToken: string): unknown;
 	signAccessToken(userId: number): string;
 	signRefreshToken(userId: number): string;
 	verifyAccessToken(token: string): number;
 	verifyRefreshToken(token: string): number;
 	hash(token: string): string;
-    //sighResetPasswordToken(userId: number): string;
-    //verifyResetPasswordToken(token: string): number; может надо будет до конца не убираю - Сенников
 	signEmailVerificationToken(pendingId: number): string;
-	verifyEmailVerifivationToken(token: number): number;
+	verifyEmailVerificationToken(token: string): number;
 }
+
+export type TokenService = TokenServiceContract;
 
 export interface RegisterInput {
 	email: string;
@@ -35,13 +36,12 @@ export interface AuthResult {
 	token: UserTokens;
 }
 
-
 export interface UserServiceContract {
-    register(input: RegisterInput): Promise<AuthResult>;
+    register(input: RegisterInput): Promise<void>;
     login(input: LoginInput): Promise<AuthResult>;
-    logout(userId: number): Promise<void>;
+    logout(refreshToken: string | undefined): Promise<void>;
     refresh(refreshToken: string): Promise<AuthResult>;
-    verifyEmail(token: string): Promise<void>;
+    verifyEmail(token: string): Promise<AuthResult>;
     resendVerificationEmail(email: string): Promise<void>;
     me(userId: number): Promise<PublicUser>;
 }
@@ -52,7 +52,10 @@ export interface UserServiceDependencies {
 	repository: UserRepositoryContract,
 	refreshSessionRepository: RefreshSessionRepositoryContract,
 	passwordHasher: PasswordHasherContract,
-	tokenHasher: TokenServiceContract
+	tokenHasher: TokenServiceContract,
+	pendingRepository: PendingRegistrationRepository,
+	emailService: EmailService,
+	appUrl: string
 }
 
 export interface PasswordHasherContract {

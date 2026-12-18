@@ -4,8 +4,8 @@ export interface User {
     id: number;
     email: string;
     passwordHash: string;
-    firstName: string;
-    lastName: string;
+    firstName: string | null;
+    lastName: string | null;
     role: UserRole;
     phone?: string;
     createdAt: Date;
@@ -17,8 +17,8 @@ export type PublicUser = Omit<User, "passwordHash">;
 export interface NewUser {
     email:string;
     passwordHash: string;
-    firstName: string;
-    lastName: string;
+    firstName?: string | null;
+    lastName?: string | null;
     phone?: string | null;
     role?: UserRole;
 }

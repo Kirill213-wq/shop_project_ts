@@ -24,16 +24,7 @@ export function createApp(config: Config) {
 		res.json({ status: "ok" });
 	});
 
-	app.get(ROUTES.AUTH, routers.AuthRouter);
-
-	// app.use(ROUTES.HELP, routers.helpRouter);
-	//app.use(ROUTES.REVIEW, routers.reviewRouter);
-	// app.use(ROUTES.AUTH, routers.authRouter);
-	// app.use(ROUTES.ADRESSES, routers.addressRouter);
-	// app.use(ROUTES.CATEGORIES, routers.categoryRouter);
-	// app.use(ROUTES.PRODUCTS, routers.productRouter);
-	// app.use(ROUTES.CART, routers.cartRouter);
-	// app.use(ROUTES.ORDERS, routers.orderRouter);
+	app.use(ROUTES.AUTH, routers.authRouter);
 
 	app.use(errorHandler);
 

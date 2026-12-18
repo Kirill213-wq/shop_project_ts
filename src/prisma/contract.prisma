@@ -26,8 +26,8 @@ model User {
   id           Int                @id @default(autoincrement())
   email        String             @unique
   passwordHash String
-  firstName    String
-  lastName     String
+  firstName    String?
+  lastName     String?
   phone        String?
   role         Role               @default(USER)
   createdAt    temporal.CreatedAt
@@ -153,10 +153,7 @@ model Review {
 model PendingRegistration {
   id           Int          @id @default(autoincrement())
   email        String       @unique
-  firstName    String
-  lastName     String
   passwordHash String
-  phone        String?
   expiresAt    DateTime
   createdAt    DateTime     @default(now())
   updatedAt    DateTime     @default(now())

@@ -8,24 +8,6 @@ function required(name: string) {
 	return process.env[name];
 }
 
-/*
-function optionalInt(name: string, fallback: integer) {
-    const val = process.env[name];
-
-    if(!val || val == "") {
-        return fallback;
-    }
-
-    const valNum = Number(v);
-
-    if(!Number.isSafeInteger(valNum)) {
-        throw new Error(`${name} not found or is not a valid integer.`);
-    }
-
-    return valNum;
-}
-*/
-
 function optionalPositiveInt(name: string, fallback: number) {
 	const val = process.env[name];
 
@@ -52,7 +34,10 @@ export interface Config {
 	JWTEmailSecret: string;
 	appUrl: string;
 	mailFrom: string;
-	SMTP: string;
+	SMTPHost: string;
+	SMTPPort: number;
+	SMTPUser: string;
+	SMTPPass: string;
 }
 
 export function createConfig(): Config {
@@ -66,6 +51,9 @@ export function createConfig(): Config {
 		JWTEmailSecret: required("JWT_EMAIL_SECRET"),
 		appUrl: required("APP_URL"),
 		mailFrom: required("MAIL_FROM"),
-		SMTP: required("SMTP*")
+		SMTPHost: required("SMTP_HOST"),
+		SMTPPort: optionalPositiveInt("SMTP_PORT", 587),
+		SMTPUser: required("SMTP_USER"),
+		SMTPPass: required("SMTP_PASS"),
 	};
 }

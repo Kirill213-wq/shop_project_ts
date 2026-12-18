@@ -2,7 +2,7 @@ import type { EmailMessage } from "../email.types.js";
 
 export interface VerifyEmailTemplateParams {
     to: string;
-    code: string;
+    code?: string;
     expiresInMinute?: number;
     verifyUrl?: string;
     appName?: string;
@@ -17,14 +17,14 @@ export function buildVerifyEmailessage(params: VerifyEmailTemplateParams): Email
     const expiresInMinute = params.expiresInMinute ?? 30;
 
     const safeAppName = escapeHtml(appName);
-    const safeCode = escapeHtml(params.code);
+    const safeCode = params.code ? escapeHtml(params.code) : "";
     const safeVerifyUrl = params.verifyUrl ? escapeHtml(params.verifyUrl): null;
 
-    const subject = `Підтвердження електронной пошти - ${appName}`;
+    const subject = `Підтвердження електронної пошти - ${appName}`;
 
     const codeBlockHtml = safeCode
         ? `<p style="margin: 16px 0 6px;">Код підтвердження:</p>
-            <div style="font-size: 24px; font-weight: 700; letter-spacing: 5px; paddeing: 10px 14px; background: #f3f4f6; border-radius: 8px; display: inline-block;">
+            <div style="font-size: 24px; font-weight: 700; letter-spacing: 5px; padding: 10px 14px; background: #f3f4f6; border-radius: 8px; display: inline-block;">
             ${safeCode}
             </div>`
         : "";
@@ -50,18 +50,18 @@ export function buildVerifyEmailessage(params: VerifyEmailTemplateParams): Email
     `.trim();
 
     const textLines = [
-        `${appName} - підтвердження елекронної пошти`,
+        `${appName} - підтвердження електронної пошти`,
         "",
         `Посилання для підтвердження: ${params.verifyUrl}`,
         ...(params.code ? [`Код підтвердження: ${params.code}`] : []),
         "",
-        `Посилання дійсне ${expiresInMinute} хв. Якщо ви не реэструвалися, просто проыгноруйте цей лист`,
+        `Посилання дійсне ${expiresInMinute} хв. Якщо ви не реєструвалися, просто проігноруйте цей лист`,
     ];
 
     return {
         to: params.to,
         subject,
         html,
-        text: textLines.join("/n")
+        text: textLines.join("\n")
     };
 }

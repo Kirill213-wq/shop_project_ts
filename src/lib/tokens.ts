@@ -1,12 +1,12 @@
-import { createHash, hash, randomUUID, type JsonWebKeyInput, type PrivateKeyInput, type RawPrivateKeyInput } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 
-import jwt, { type Secret } from "jsonwebtoken";
+import jwt from "jsonwebtoken";
 
 import type { TokenService } from "../services/user/user.types";
-import type { string } from "zod";
+import { TOKENEXPIRATION } from "../shared/constants/auth";
 
 interface TokenServiceOptions {
-	emailSecret: string | ArrayBuffer | SharedArrayBuffer | Buffer<ArrayBufferLike> | Object | { key: string | Buffer<ArrayBufferLike>; passphrase: string; } | PrivateKeyInput | RawPrivateKeyInput | JsonWebKeyInput | Uint8Array<ArrayBufferLike> | Uint8ClampedArray<ArrayBufferLike> | Uint16Array<ArrayBufferLike> | Uint32Array<ArrayBufferLike> | Int8Array<ArrayBufferLike> | Int16Array<ArrayBufferLike> | Int32Array<ArrayBufferLike> | BigUint64Array<ArrayBufferLike> | BigInt64Array<ArrayBufferLike> | Float16Array<ArrayBufferLike> | Float32Array<ArrayBufferLike> | Float64Array<ArrayBufferLike> | DataView<ArrayBufferLike>;
+	emailSecret: string;
 	accessSecret: string;
 	refreshSecret: string;
 }
@@ -17,7 +17,7 @@ export function createTokenService(options: TokenServiceOptions): TokenService {
 			return jwt.sign({}, options.accessSecret, {
 				algorithm: "HS256",
 				subject: String(userId),
-				expiresIn: "15m",
+				expiresIn: TOKENEXPIRATION.ACCESSTOKEN,
 			});
 		},
 		signRefreshToken(userId: number): string {
@@ -25,12 +25,11 @@ export function createTokenService(options: TokenServiceOptions): TokenService {
 				algorithm: "HS256",
 				subject: String(userId),
 				jwtid: randomUUID(),
-				expiresIn: "7d",
+				expiresIn: TOKENEXPIRATION.REFRESHTOKEN,
 			});
 		},
 		verifyAccessToken(token: string): number {
 			try {
-				console.log(token);
 				const payload = jwt.verify(token, options.accessSecret, {
 					algorithms: ["HS256"],
 				});
@@ -63,14 +62,14 @@ export function createTokenService(options: TokenServiceOptions): TokenService {
 		},
 
 		signEmailVerificationToken(pendingId: number): string{
-			return jwt.sign({type: "email-verify"}, options.emailSecret as Secret, {
+			return jwt.sign({type: "email-verify"}, options.emailSecret, {
 			algorithm: "HS256",
 			subject: String(pendingId),
-			expiresIn: "30m"
+			expiresIn: TOKENEXPIRATION.EMAIL
 			});
 		},
 
-		verifyEmailVerifivationToken(token: number): number{
+		verifyEmailVerificationToken(token: string): number{
 			try{
 				const payload = jwt.verify(token, options.emailSecret, {algorithms: ["HS256"]})
 			
@@ -85,8 +84,7 @@ export function createTokenService(options: TokenServiceOptions): TokenService {
 			throw new Error("INVALID_EMAIL_VERIFICATION_TOKEN");
 		}
 		},
-	
-		
+
 		hash(token: string): string {
 			return createHash("sha256").update(token).digest("hex");
 		},

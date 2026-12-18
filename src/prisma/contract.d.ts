@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'3b9c8387b114cea4b7a62e1919280c13b4b0d308873179b3400e8ea948bd297c'>;
+  StorageHashBase<'98adb19eb1209f660876e69d7e7111036d5823938185847c417ec83f2caca9fb'>;
 export type ExecutionHash =
   ExecutionHashBase<'ac36deadf04c9cf2bf2ec9d66db9f8251e7badd6136f213c5682902ed92590e5'>;
 export type ProfileHash =
@@ -397,12 +397,9 @@ export namespace Models {
     createdAt: FieldOutputTypes['public']['PendingRegistration']['createdAt'];
     email: FieldOutputTypes['public']['PendingRegistration']['email'];
     expiresAt: FieldOutputTypes['public']['PendingRegistration']['expiresAt'];
-    firstName: FieldOutputTypes['public']['PendingRegistration']['firstName'];
     id: FieldOutputTypes['public']['PendingRegistration']['id'];
-    lastName: FieldOutputTypes['public']['PendingRegistration']['lastName'];
     lastSentAt: FieldOutputTypes['public']['PendingRegistration']['lastSentAt'];
     passwordHash: FieldOutputTypes['public']['PendingRegistration']['passwordHash'];
-    phone: FieldOutputTypes['public']['PendingRegistration']['phone'];
     updatedAt: FieldOutputTypes['public']['PendingRegistration']['updatedAt'];
     readonly [RelationKeys]?: never;
   };
@@ -909,12 +906,6 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly precision: 3 };
                   readonly many: false;
                 };
-                readonly firstName: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
                 readonly id: {
                   readonly dataType: 'pg/int4';
                   readonly codecId: 'pg/int4@1';
@@ -923,12 +914,6 @@ type ContractBase = Omit<
                     readonly kind: 'function';
                     readonly expression: 'autoincrement()';
                   };
-                  readonly many: false;
-                };
-                readonly lastName: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
                   readonly many: false;
                 };
                 readonly lastSentAt: {
@@ -942,12 +927,6 @@ type ContractBase = Omit<
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: false;
-                  readonly many: false;
-                };
-                readonly phone: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: true;
                   readonly many: false;
                 };
                 readonly updatedAt: {
@@ -1251,7 +1230,7 @@ type ContractBase = Omit<
                 readonly firstName: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
+                  readonly nullable: true;
                   readonly many: false;
                 };
                 readonly id: {
@@ -1267,7 +1246,7 @@ type ContractBase = Omit<
                 readonly lastName: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
+                  readonly nullable: true;
                   readonly many: false;
                 };
                 readonly passwordHash: {
@@ -1686,17 +1665,9 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly precision: 3 };
                 };
               };
-              readonly firstName: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
               readonly id: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
-              };
-              readonly lastName: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
               readonly lastSentAt: {
                 readonly nullable: true;
@@ -1708,10 +1679,6 @@ type ContractBase = Omit<
               };
               readonly passwordHash: {
                 readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
-              readonly phone: {
-                readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
               readonly updatedAt: {
@@ -1731,12 +1698,9 @@ type ContractBase = Omit<
                 readonly createdAt: { readonly column: 'createdAt' };
                 readonly email: { readonly column: 'email' };
                 readonly expiresAt: { readonly column: 'expiresAt' };
-                readonly firstName: { readonly column: 'firstName' };
                 readonly id: { readonly column: 'id' };
-                readonly lastName: { readonly column: 'lastName' };
                 readonly lastSentAt: { readonly column: 'lastSentAt' };
                 readonly passwordHash: { readonly column: 'passwordHash' };
-                readonly phone: { readonly column: 'phone' };
                 readonly updatedAt: { readonly column: 'updatedAt' };
               };
             };
@@ -2002,7 +1966,7 @@ type ContractBase = Omit<
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
               readonly firstName: {
-                readonly nullable: false;
+                readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
               readonly id: {
@@ -2010,7 +1974,7 @@ type ContractBase = Omit<
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
               readonly lastName: {
-                readonly nullable: false;
+                readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
               readonly passwordHash: {
