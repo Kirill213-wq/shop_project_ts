@@ -33,7 +33,7 @@ import type { TokenService } from "./services/user/user.types";
 import { createRequireAuth } from "./transport/middlewares/require-auth.js";
 
 // import { createAddressRouter } from "./transport/routers/address.js";
-// import { createAuthRouter } from "./transport/routers/auth.js";
+import { createAuthRouter } from "./transport/routers/auth.js";
 // import { createCartRouter } from "./transport/routers/cart.js";
 // import { createCategoryRouter } from "./transport/routers/category.js";
 // import { createOrderRouter } from "./transport/routers/order.js";
@@ -44,6 +44,7 @@ export interface AppContainer {
 	db: Database;
 	tokens: TokenService;
 	requireAuth: RequestHandler;
+	routers: Any;
 }
 
 export function createContainer(config: Config): AppContainer {
@@ -74,7 +75,7 @@ export function createContainer(config: Config): AppContainer {
 
 	const requireAuth = createRequireAuth(tokens.verifyAccessToken);
 
-	// const authRouter = createAuthRouter(createAuthHandler(authService));
+	const authRouter = createAuthRouter(createAuthHandler(authService));
 	// const categoryRouter = createCategoryRouter(createCategoryHandler(categoryService));
 	// const productRouter = createProductRouter(createProductHandler(productService));
 	// const cartRouter = createCartRouter(createCartHandler(cartService));
@@ -82,5 +83,5 @@ export function createContainer(config: Config): AppContainer {
 	// const reviewRouter = createReviewRouter(createReviewHandler(reviewService));
 	// const addressRouter = createAddressRouter(createAddressHandler(addressService));
 
-	return { db, tokens, requireAuth };
+	return { db, tokens, requireAuth, routers: { authRouter: authRouter }};
 }

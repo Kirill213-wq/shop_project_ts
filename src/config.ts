@@ -49,6 +49,10 @@ export interface Config {
 	JWTRefreshSecret: string;
 	corsOrigin: string;
 	serverPort: number;
+	JWTEmailSecret: string;
+	appUrl: string;
+	mailFrom: string;
+	SMTP: string;
 }
 
 export function createConfig(): Config {
@@ -58,7 +62,10 @@ export function createConfig(): Config {
 		JWTAccessSecret: required("JWT_ACCESS_SECRET"),
 		JWTRefreshSecret: required("JWT_REFRESH_SECRET"),
 		corsOrigin: required("CORS_ORIGIN"),
-
 		serverPort: optionalPositiveInt("SERVER_PORT", 8000),
+		JWTEmailSecret: required("JWT_EMAIL_SECRET"),
+		appUrl: required("APP_URL"),
+		mailFrom: required("MAIL_FROM"),
+		SMTP: required("SMTP*")
 	};
 }

@@ -7,7 +7,7 @@ import { ROUTES } from "./shared/constants/routes";
 import { errorHandler } from "./transport/middlewares/error-handler";
 
 export function createApp(config: Config) {
-	createContainer(config);
+	const { routers } = createContainer(config);
 	const app = express();
 
 	app.use(
@@ -23,6 +23,8 @@ export function createApp(config: Config) {
 	app.get(ROUTES.HEALTH, (_req, res) => {
 		res.json({ status: "ok" });
 	});
+
+	app.get(ROUTES.AUTH, routers.AuthRouter);
 
 	// app.use(ROUTES.HELP, routers.helpRouter);
 	//app.use(ROUTES.REVIEW, routers.reviewRouter);
